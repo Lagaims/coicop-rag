@@ -1,8 +1,10 @@
 # config.yaml
 qdrant:
-  strategy: "with_hierarchy"
-  collection_name: "coicop_lineage_noexclusions"
-  upload_batch_size: 56
+  notices:
+    strategy: "with_hierarchy"
+    collection_name: "coicop_lineage_noexclusions"
+    upload_batch_size: 56
+  annotations:
 
 embedding:
   model_name: Qwen/Qwen3-Embedding-8B

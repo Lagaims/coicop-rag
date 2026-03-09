@@ -11,7 +11,9 @@ from openai import OpenAI
 from coicop_rag.data.coicop_document import CoicopDocument
 from coicop_rag.utils import get_parents
 
+# --------------------------------------------------------------------
 # Config
+# --------------------------------------------------------------------
 
 logging.basicConfig(
     level=logging.INFO,
@@ -26,10 +28,12 @@ logger = logging.getLogger(__name__)
 with open("config/config.yaml", "r") as f:
     config = yaml.safe_load(f)
 
-strategy = config["qdrant"]["strategy"] # Basic + hierarchie (no exclusions) 
+strategy = config["qdrant"]["notices"]["strategy"] # Basic + hierarchie (no exclusions) 
 logger.info(f"Strategy used : {strategy}")
 
+# --------------------------------------------------------------------
 # Set clients
+# --------------------------------------------------------------------
 
 con = duckdb.connect(database=":memory:")
 
@@ -53,6 +57,10 @@ client_qdrant = QdrantClient(
     api_key=os.environ["QDRANT_API_KEY"],
     port=os.environ["QDRANT_API_PORT"]
 )
+
+# --------------------------------------------------------------------
+# DATA IMPORT
+# --------------------------------------------------------------------
 
 logger.info("Starting data import process")
 
@@ -113,6 +121,10 @@ for notice in notices:
 
 logger.info(f"Created {len(documents)} document chunks")
 
+# --------------------------------------------------------------------
+# CREATE QDRANT COLLECTION
+# --------------------------------------------------------------------
+
 client_qdrant.recreate_collection(
     collection_name=config["qdrant"]["collection_name"],
     vectors_config=VectorParams(
@@ -139,7 +151,9 @@ for i, document in enumerate(documents):
 
 logger.info(f"Generated {len(embeddings)} embeddings")
 
+# --------------------------------------------------------------------
 # Create points for qdrant
+# --------------------------------------------------------------------
 
 points = []
 for i, (document, embedding) in enumerate(zip(documents, embeddings)):
