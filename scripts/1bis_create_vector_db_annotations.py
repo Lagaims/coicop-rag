@@ -55,9 +55,11 @@ annotations = duckdb.sql(f"""
     FROM read_parquet('{config["annotations"]["s3_path"]}');
     """).to_df()
 
-annotations = annotations[["product", "code", "coicop", "shop", "shop_type_name", "budget"]]
+annotations["origine"] = annotations[["bdf_2017", 'copain', 'manual_from_app', "receipts_from_app", "suggester"]].idxmax(axis=1)
 
-annotations_dict = annotations.iloc[1:20, ].to_dict(orient="records")
+annotations = annotations[["product", "code", "coicop", "shop", "shop_type_name", "budget", "origine"]]
+
+annotations_dict = annotations.iloc[1:10, ].to_dict(orient="records")
 
 logger.info(f"Loaded {len(annotations_dict)} annotations from parquet file")
 
@@ -69,6 +71,9 @@ for annotation in annotations_dict:
                         "metadata": {
                             "code": annotation["code"],
                             "label_fr": annotation["coicop"],
+                            "origine": annotation["origine"],
+                            "budget": annotation["budget"],
+                            "shop_type_name": annotation["shop_type_name"],
                             "strategy": "all_info",
                         }
                     })
