@@ -5,9 +5,11 @@ qdrant:
     collection_name: "coicop_lineage_noexclusions"
     upload_batch_size: 56
   annotations:
+    collection_name: "coicop_annotations"
+    upload_batch_size: 56
 
 embedding:
-  model_name: Qwen/Qwen3-Embedding-8B
+  model_name: Qwen3-Embedding:8B
   model_len: 4096
 
 retrieval:
@@ -26,9 +28,9 @@ coicop:
   path_mapping_lvl4: "s3://projet-budget-famille/data/coicop-2018_envoi_rmes_20251022_mapping_prunning_lvl4.parquet"
 
 annotations:
-  s3_path: "s3://projet-budget-famille/data/output-annotation-consolidated-2026-01-05/raw.parquet"
+  s3_path: "s3://projet-budget-famille/data/output-annotation-consolidated/annotations-consolidated-2026-03-09/raw.parquet"
   sample_size: 128
-  nature: receips_from_app
+  nature: all
 
 predictions:
   s3_path: "s3://projet-budget-famille/data/rag/predictions_{timestamp}.parquet"
